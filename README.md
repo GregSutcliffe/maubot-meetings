@@ -11,6 +11,7 @@ Install the plugin into Maubot as normal, and associate it to a Matrix account
 - !endmeeting - Ends a meeting
 - !meetingname - Set the meetingname (defaults to the room name)
 - !topic - Set the topic (defaults to "")
+- !propose - Log a proposal and ping the other people in the meeting
 
 During the meeting the bot will log *all* text messages (not reactions) to the
 internal plugin DB. It will also look for things starting "^" and perform an
