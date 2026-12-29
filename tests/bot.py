@@ -51,13 +51,13 @@ class TestBot(MaubotMatrixClient):
                 canonical_alias=RoomAlias("@testroom:example.com")
             )
 
-    async def send(self, content, room_id="testroom"):
+    async def send(self, content, room_id="testroom", sender=SENDER):
         self.timestamp = self.timestamp + 10000
         event = MessageEvent(
             type=EventType.ROOM_MESSAGE,
             room_id=room_id,
             event_id="test",
-            sender=SENDER,
+            sender=sender,
             timestamp=self.timestamp,
             content=TextMessageEventContent(msgtype=MessageType.TEXT, body=content),
         )

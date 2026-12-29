@@ -277,6 +277,20 @@ class Meetings(Plugin):
                         evt.room_id, f"The Meeting Topic is now {name}", msgtype=MessageType.EMOTE
                     )
 
+    async def handle_propose(self, evt: MessageEvent, proposal: str, line: str):
+        meeting = await self.meeting_in_progress(evt.room_id)
+        if meeting and proposal:
+            await self.log_tag("propose", line, evt)
+            people = await self.get_people_present(self.meeting_id(evt.room_id))
+            mentions = []
+            for person in people:
+                if person["sender"] != evt.sender:
+                    mentions.append(person["sender"])
+            message = f"PROPOSED: {proposal}"
+            if mentions:
+                message = f"{message} ({', '.join(mentions)})"
+            await self.client.send_text(evt.room_id, message)
+
     @event.on(EventType.ROOM_MESSAGE)
     async def log_message(self, evt):
         if evt.content.msgtype not in [MessageType.TEXT, MessageType.NOTICE]:
@@ -324,6 +338,8 @@ class Meetings(Plugin):
                     await self.startmeeting(evt, argument)
                 elif command in ["endmeeting", "em"]:
                     await self.endmeeting(evt)
+                elif command == "propose":
+                    await self.handle_propose(evt, argument, line)
 
     @classmethod
     def get_config_class(cls) -> type[BaseProxyConfig]:
